@@ -1,0 +1,28 @@
+# Groq Batch Processing — Default Configuration
+#
+# Copy this file and modify as needed for your use case.
+
+# Groq model to use for chat completions
+model: "llama-3.3-70b-versatile"
+
+# Optional system prompt prepended to every request
+system_prompt: "You are a helpful assistant."
+
+# Batch processing settings
+batch:
+  # Processing deadline: "24h" to "7d"
+  completion_window: "24h"
+  # Seconds between status polls
+  poll_interval: 10.0
+
+# Generation parameters (omit to use model defaults)
+generation:
+  temperature: null
+  max_completion_tokens: null
+
+# File paths
+paths:
+  # Where to write the generated JSONL input file
+  input_file: "data/batch_input.jsonl"
+  # Where to save the downloaded output JSONL
+  output_file: "data/batch_output.jsonl"
